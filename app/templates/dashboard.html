@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Produtos · Estoque Fácil{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <div class="eyebrow">PAINEL DE CONTROLE</div>
+    <h1>Estoque de produtos</h1>
+    <p class="muted">Acompanhe os itens cadastrados e registre entradas e saídas.</p>
+  </div>
+  <a class="button button-primary" href="{{ url_for('create_product') }}">＋ Novo produto</a>
+</section>
+
+<section class="stats-grid" aria-label="Resumo do estoque">
+  <article class="stat-card"><span>Produtos cadastrados</span><strong>{{ summary['total'] }}</strong></article>
+  <article class="stat-card"><span>Unidades em estoque</span><strong>{{ summary['units'] }}</strong></article>
+  <article class="stat-card stat-warning"><span>Produtos no limite ou abaixo</span><strong>{{ summary['low_stock'] }}</strong></article>
+</section>
+
+<section class="panel">
+  <div class="panel-heading">
+    <div><h2>Produtos</h2><p class="muted">Pesquise pelo nome ou pelo código SKU.</p></div>
+    <form class="search-form" method="get" action="{{ url_for('dashboard') }}">
+      <label class="sr-only" for="q">Pesquisar produto</label>
+      <input id="q" name="q" type="search" placeholder="Nome ou SKU" value="{{ search }}">
+      <button class="button button-dark" type="submit">Buscar</button>
+      {% if search %}<a class="button button-outline" href="{{ url_for('dashboard') }}">Limpar</a>{% endif %}
+    </form>
+  </div>
+
+  {% if products %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Produto</th><th>SKU</th><th>Categoria</th><th>Preço</th><th>Quantidade</th><th>Situação</th><th>Ações</th></tr></thead>
+      <tbody>
+      {% for product in products %}
+        <tr>
+          <td data-label="Produto"><strong>{{ product['name'] }}</strong></td>
+          <td data-label="SKU"><code>{{ product['sku'] }}</code></td>
+          <td data-label="Categoria">{{ product['category'] or '—' }}</td>
+          <td data-label="Preço">R$ {{ '%.2f'|format(product['price']) }}</td>
+          <td data-label="Quantidade"><strong>{{ product['quantity'] }}</strong> <small>(mín. {{ product['min_stock'] }})</small></td>
+          <td data-label="Situação">
+            {% if product['quantity'] <= product['min_stock'] %}<span class="status status-low">Estoque baixo</span>
+            {% else %}<span class="status status-ok">Disponível</span>{% endif %}
+          </td>
+          <td data-label="Ações" class="actions-cell">
+            <a class="text-link" href="{{ url_for('edit_product', product_id=product['id']) }}">Editar</a>
+            <a class="text-link" href="{{ url_for('product_history', product_id=product['id']) }}">Histórico</a>
+            <form method="post" action="{{ url_for('delete_product', product_id=product['id']) }}" onsubmit="return confirm('Excluir este produto? O histórico de movimentações também será removido.');">
+              <button class="text-button danger-text" type="submit">Excluir</button>
+            </form>
+            <details class="movement-details">
+              <summary>Movimentar</summary>
+              <form class="movement-form" method="post" action="{{ url_for('stock_movement', product_id=product['id']) }}">
+                <label>Tipo<select name="movement_type" required><option value="entrada">Entrada</option><option value="saida">Saída</option></select></label>
+                <label>Quantidade<input name="quantity" type="number" min="1" step="1" required></label>
+                <button class="button button-small button-primary" type="submit">Registrar</button>
+              </form>
+            </details>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="empty-state"><div class="empty-icon">▤</div><h3>Nenhum produto encontrado</h3><p class="muted">Cadastre um produto ou altere os termos da pesquisa.</p><a class="button button-primary" href="{{ url_for('create_product') }}">Cadastrar primeiro produto</a></div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Histórico · Estoque Fácil{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><a class="back-link" href="{{ url_for('dashboard') }}">← Voltar aos produtos</a><h1>Histórico de movimentações</h1><p class="muted">{{ product['name'] }} · SKU {{ product['sku'] }} · Saldo atual: {{ product['quantity'] }}</p></div>
+</section>
+<section class="panel">
+  {% if movements %}
+  <div class="table-wrap"><table><thead><tr><th>Data e hora</th><th>Movimentação</th><th>Quantidade</th></tr></thead><tbody>
+  {% for movement in movements %}<tr><td>{{ movement['created_at'] }}</td><td>{% if movement['movement_type'] == 'entrada' %}<span class="status status-ok">Entrada</span>{% else %}<span class="status status-low">Saída</span>{% endif %}</td><td>{{ movement['quantity'] }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty-state"><h3>Sem movimentações registradas</h3><p class="muted">As entradas e saídas futuras aparecerão aqui.</p></div>{% endif %}
+</section>
+{% endblock %}

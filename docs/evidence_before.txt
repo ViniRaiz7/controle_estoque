@@ -1,0 +1,17 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____ test_create_product_rejects_price_with_more_than_two_decimal_places ______
+
+logged_client = <starlette.testclient.TestClient object at 0x7f536e1b1400>
+
+    def test_create_product_rejects_price_with_more_than_two_decimal_places(logged_client):
+        response = create_product(logged_client, sku="PREC-003", price="10.999")
+>       assert response.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/test_app.py:160: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_app.py::test_create_product_rejects_price_with_more_than_two_decimal_places - assert 200 == 400
+ +  where 200 = <Response [200 OK]>.status_code
+1 failed in 0.23s

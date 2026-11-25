@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Entrar · Estoque Fácil{% endblock %}
+{% block content %}
+<section class="login-wrap">
+  <div class="login-card">
+    <div class="eyebrow">CONTROLE DE ESTOQUE</div>
+    <h1>Acesse sua conta</h1>
+    <p class="muted">Entre para gerenciar produtos e movimentações.</p>
+    <form method="post" class="form-stack">
+      <label for="username">Usuário</label>
+      <input id="username" name="username" type="text" autocomplete="username" required maxlength="80" autofocus>
+      <label for="password">Senha</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button class="button button-primary button-full" type="submit">Entrar no sistema</button>
+    </form>
+    <div class="demo-credentials"><strong>Acesso de demonstração</strong><br>Usuário: <code>admin</code><br>Senha: <code>Admin@123</code></div>
+  </div>
+</section>
+{% endblock %}
