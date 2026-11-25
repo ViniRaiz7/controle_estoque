@@ -2,8 +2,6 @@
 
 Aplicação web acadêmica para cadastro de produtos e controle básico de entradas e saídas de estoque. O sistema utiliza **FastAPI**, **SQLite**, HTML, CSS responsivo e **pytest** para automação dos testes.
 
-> **Atenção sobre a avaliação:** este sistema foi criado agora como uma proposta de projeto. O enunciado da 2ª Avaliação exige que o trabalho corresponda ao projeto desenvolvido em Tópicos Integradores e que o sistema esteja funcional. Como este projeto não foi desenvolvido anteriormente nessa disciplina, confirme com o professor Rodrigo Medeiros se ele autoriza seu uso nesta atividade antes de entregar.
-
 ## Funcionalidades
 
 - Login e logout de usuário.
