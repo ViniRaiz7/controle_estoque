@@ -77,6 +77,7 @@ controle_estoque/
 │   ├── automation-results.md
 │   ├── ai-declaration.md
 │   ├── report-outline.md
+│   ├── ct015-defect-and-fix.md
 │   └── evidence_*.txt       # saídas reais do pytest
 ├── tests/
 │   ├── conftest.py
